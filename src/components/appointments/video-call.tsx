@@ -19,7 +19,13 @@ export function VideoCall({ appointmentId, viewerRole }: { appointmentId: string
   const [errorKey, setErrorKey] = useState<string>("notReady");
 
   useEffect(() => {
+    // React (dev-mode StrictMode) mounts, cleans up, and re-mounts this effect once on first
+    // render. `frame` is a per-invocation local (not the shared ref) so each invocation can tell
+    // whether *it* created a frame and destroy exactly that one — reading only the ref at
+    // cleanup time misses frames created by a still-in-flight async chain, which get silently
+    // orphaned in the DOM behind the real one and swallow every click/dropdown interaction.
     let cancelled = false;
+    let frame: DailyCall | null = null;
 
     async function join() {
       const res = await fetch("/api/video/token", {
@@ -40,13 +46,23 @@ export function VideoCall({ appointmentId, viewerRole }: { appointmentId: string
       if (cancelled || !containerRef.current) return;
 
       const DailyIframeModule = (await import("@daily-co/daily-js")).default;
-      const callFrame = DailyIframeModule.createFrame(containerRef.current, {
+      if (cancelled || !containerRef.current) return;
+
+      frame = DailyIframeModule.createFrame(containerRef.current, {
         iframeStyle: { width: "100%", height: "100%", border: "0" },
         showLeaveButton: true,
       });
-      callFrameRef.current = callFrame;
-      await callFrame.join({ url: roomUrl, token });
+      callFrameRef.current = frame;
+
+      // The iframe shows Daily's own pre-call lobby (camera preview, device pickers, its own
+      // Join button) as soon as it mounts — `frame.join()` only resolves once the user has
+      // actually joined. Clearing our loading overlay here (rather than after `join()` resolves)
+      // is what actually matters: left up, that overlay is a full-screen absolutely-positioned
+      // div sitting on top of the iframe, silently swallowing every click/dropdown interaction
+      // on Daily's lobby UI, including its own Join button.
       if (!cancelled) setState("ready");
+
+      await frame.join({ url: roomUrl, token });
     }
 
     join().catch((err) => {
@@ -58,7 +74,10 @@ export function VideoCall({ appointmentId, viewerRole }: { appointmentId: string
 
     return () => {
       cancelled = true;
-      callFrameRef.current?.destroy();
+      if (frame) {
+        frame.destroy();
+        if (callFrameRef.current === frame) callFrameRef.current = null;
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [appointmentId]);
