@@ -1,0 +1,9 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+
+export async function GET() {
+  const specialties = await prisma.specialty.findMany({
+    orderBy: { nameEs: "asc" },
+  });
+  return NextResponse.json({ specialties });
+}

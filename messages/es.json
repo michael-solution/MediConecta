@@ -1,0 +1,421 @@
+{
+  "common": {
+    "appName": "MediConecta",
+    "loading": "Cargando...",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "back": "Volver",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "submit": "Enviar",
+    "search": "Buscar",
+    "viewAll": "Ver todo",
+    "viewDetails": "Ver detalles",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "confirm": "Confirmar",
+    "close": "Cerrar",
+    "download": "Descargar",
+    "upload": "Subir",
+    "optional": "Opcional",
+    "required": "Obligatorio",
+    "yes": "Sí",
+    "no": "No",
+    "today": "Hoy",
+    "noResults": "No se encontraron resultados",
+    "somethingWentWrong": "Algo salió mal. Inténtalo de nuevo.",
+    "comingSoon": "Próximamente",
+    "notConfigured": "Esta función aún no está configurada en el entorno de demostración.",
+    "notFound": "No encontrado",
+    "ok": "Aceptar",
+    "toggleMenu": "Alternar menú",
+    "remove": "Quitar"
+  },
+  "nav": {
+    "home": "Inicio",
+    "findDoctors": "Buscar médicos",
+    "howItWorks": "Cómo funciona",
+    "forDoctors": "Para médicos",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "dashboard": "Panel",
+    "appointments": "Citas",
+    "profile": "Perfil",
+    "logout": "Cerrar sesión",
+    "schedule": "Horario",
+    "patients": "Pacientes",
+    "earnings": "Ingresos",
+    "adminDoctors": "Médicos",
+    "adminPatients": "Pacientes",
+    "adminSpecialties": "Especialidades",
+    "adminAppointments": "Citas",
+    "adminPayments": "Pagos",
+    "adminCommissions": "Comisiones"
+  },
+  "footer": {
+    "tagline": "Atención médica en línea, confiable y a tu alcance en Honduras.",
+    "product": "Producto",
+    "company": "Compañía",
+    "legal": "Legal",
+    "findDoctors": "Buscar médicos",
+    "forDoctors": "Únete como médico",
+    "howItWorks": "Cómo funciona",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "terms": "Términos de servicio",
+    "rights": "Todos los derechos reservados."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Telemedicina para Honduras",
+      "title": "Consulta con un médico desde donde estés",
+      "subtitle": "Reserva citas, paga en línea y accede a videoconsultas con médicos certificados en minutos.",
+      "ctaPrimary": "Buscar un médico",
+      "ctaSecondary": "Soy médico",
+      "statsPatients": "Pacientes atendidos",
+      "statsDoctors": "Médicos certificados",
+      "statsSpecialties": "Especialidades"
+    },
+    "features": {
+      "title": "Todo lo que necesitas para cuidar tu salud",
+      "subtitle": "Una plataforma moderna diseñada para pacientes y médicos.",
+      "booking": {
+        "title": "Reserva en minutos",
+        "description": "Encuentra especialistas disponibles y agenda tu cita en pocos clics."
+      },
+      "video": {
+        "title": "Videoconsultas seguras",
+        "description": "Habla cara a cara con tu médico desde cualquier dispositivo, sin instalar nada."
+      },
+      "payments": {
+        "title": "Pagos en línea seguros",
+        "description": "Paga tu consulta de forma segura y recibe tu confirmación al instante."
+      },
+      "records": {
+        "title": "Historial y documentos",
+        "description": "Accede a tu historial de consultas y documentos médicos cuando los necesites."
+      }
+    },
+    "howItWorks": {
+      "title": "Cómo funciona",
+      "step1Title": "Busca tu especialista",
+      "step1Description": "Filtra por especialidad y revisa perfiles de médicos verificados.",
+      "step2Title": "Agenda y paga",
+      "step2Description": "Elige un horario disponible y confirma tu cita con un pago seguro.",
+      "step3Title": "Conéctate por video",
+      "step3Description": "Ingresa a tu videoconsulta a la hora programada desde tu panel."
+    },
+    "specialties": {
+      "title": "Especialidades disponibles",
+      "subtitle": "Conecta con médicos en las áreas que necesitas."
+    },
+    "forDoctors": {
+      "title": "¿Eres médico?",
+      "subtitle": "Únete a MediConecta y ofrece consultas en línea, gestiona tu horario y haz crecer tu práctica.",
+      "cta": "Solicitar registro"
+    },
+    "cta": {
+      "title": "Empieza a cuidar tu salud hoy",
+      "subtitle": "Regístrate gratis y agenda tu primera consulta.",
+      "button": "Crear cuenta gratis"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Inicia sesión",
+      "subtitle": "Bienvenido de nuevo. Ingresa tus datos para continuar.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "noAccount": "¿No tienes una cuenta?",
+      "createAccount": "Regístrate",
+      "error": "Correo o contraseña incorrectos."
+    },
+    "register": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Elige cómo quieres usar MediConecta.",
+      "rolePatient": "Soy paciente",
+      "rolePatientDescription": "Quiero buscar médicos y reservar consultas.",
+      "roleDoctor": "Soy médico",
+      "roleDoctorDescription": "Quiero ofrecer consultas en línea.",
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "licenseNumber": "Número de colegiación médica",
+      "specialties": "Especialidades",
+      "yearsExperience": "Años de experiencia",
+      "consultationFee": "Tarifa de consulta (USD)",
+      "bio": "Biografía profesional",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Inicia sesión",
+      "success": "¡Cuenta creada! Revisa tu correo para verificar tu cuenta.",
+      "doctorSuccess": "¡Solicitud enviada! Un administrador revisará tu perfil pronto.",
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "terms": "Al registrarte, aceptas nuestros términos de servicio."
+    },
+    "forgotPassword": {
+      "title": "Recupera tu contraseña",
+      "subtitle": "Ingresa tu correo y te enviaremos un enlace para restablecerla.",
+      "email": "Correo electrónico",
+      "submit": "Enviar enlace",
+      "success": "Si el correo existe, recibirás un enlace para restablecer tu contraseña.",
+      "backToLogin": "Volver a iniciar sesión"
+    },
+    "resetPassword": {
+      "title": "Restablece tu contraseña",
+      "password": "Nueva contraseña",
+      "confirmPassword": "Confirmar nueva contraseña",
+      "submit": "Restablecer contraseña",
+      "success": "Contraseña actualizada. Ya puedes iniciar sesión."
+    },
+    "verifyEmail": {
+      "title": "Verifica tu correo",
+      "description": "Te enviamos un enlace de verificación. Revisa tu bandeja de entrada para activar tu cuenta."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio",
+      "invalidEmail": "Correo electrónico inválido",
+      "minLength": "Debe tener al menos {min} caracteres"
+    }
+  },
+  "roles": {
+    "PATIENT": "Paciente",
+    "DOCTOR": "Médico",
+    "ADMIN": "Administrador"
+  },
+  "appointmentStatus": {
+    "PENDING_APPROVAL": "Pendiente de aprobación",
+    "PENDING_PAYMENT": "Pago pendiente",
+    "CONFIRMED": "Confirmada",
+    "CANCELLED": "Cancelada",
+    "COMPLETED": "Completada",
+    "RESCHEDULED": "Reprogramada",
+    "NO_SHOW": "No asistió"
+  },
+  "doctorStatus": {
+    "PENDING": "Pendiente",
+    "APPROVED": "Aprobado",
+    "REJECTED": "Rechazado"
+  },
+  "paymentStatus": {
+    "PENDING": "Pendiente",
+    "PAID": "Pagado",
+    "FAILED": "Fallido",
+    "REFUNDED": "Reembolsado"
+  },
+  "doctorsDirectory": {
+    "title": "Encuentra a tu médico",
+    "subtitle": "Filtra por especialidad y reserva tu consulta.",
+    "searchPlaceholder": "Buscar por nombre...",
+    "allSpecialties": "Todas las especialidades",
+    "noResults": "No se encontraron médicos con esos filtros.",
+    "yearsExperience": "{years} años de experiencia",
+    "viewProfile": "Ver perfil",
+    "perConsultation": "por consulta"
+  },
+  "doctorProfile": {
+    "about": "Acerca de",
+    "specialties": "Especialidades",
+    "bookAppointment": "Reservar cita",
+    "selectDate": "Selecciona una fecha",
+    "selectTime": "Selecciona un horario",
+    "noSlotsAvailable": "No hay horarios disponibles este día",
+    "reasonForVisit": "Motivo de la consulta",
+    "reasonPlaceholder": "Describe brevemente el motivo de tu consulta (opcional)",
+    "requestAppointment": "Solicitar cita",
+    "loginToBook": "Inicia sesión para reservar",
+    "requestSent": "Solicitud enviada. El médico revisará tu solicitud y te notificaremos cuando la confirme."
+  },
+  "patientPortal": {
+    "dashboard": {
+      "welcome": "Hola, {name}",
+      "subtitle": "Esto es lo que tienes programado.",
+      "upcomingTitle": "Próximas citas",
+      "noUpcoming": "No tienes citas próximas.",
+      "findDoctorCta": "Buscar un médico",
+      "viewAllAppointments": "Ver todas mis citas"
+    },
+    "appointments": {
+      "title": "Mis citas",
+      "empty": "Aún no tienes citas.",
+      "filterAll": "Todas",
+      "with": "con"
+    },
+    "appointmentDetail": {
+      "title": "Detalle de la cita",
+      "withDoctor": "Médico",
+      "withPatient": "Paciente",
+      "dateTime": "Fecha y hora",
+      "reason": "Motivo",
+      "noReason": "No especificado",
+      "status": "Estado",
+      "payment": "Pago",
+      "joinCall": "Unirse a la videoconsulta",
+      "callNotReady": "La videoconsulta estará disponible cerca de la hora de tu cita.",
+      "payNow": "Pagar ahora",
+      "cancelAppointment": "Cancelar cita",
+      "rescheduleAppointment": "Reprogramar cita",
+      "confirmCancel": "¿Seguro que deseas cancelar esta cita?",
+      "cancelReasonLabel": "Motivo de cancelación (opcional)",
+      "documentsTitle": "Documentos",
+      "noDocuments": "No hay documentos disponibles todavía.",
+      "uploadDocument": "Subir documento",
+      "markCompleted": "Marcar como completada",
+      "waitingForApproval": "Tu solicitud fue enviada. Te notificaremos cuando el médico la revise.",
+      "awaitingPatientPayment": "La consulta finalizó. Esperando el pago del paciente.",
+      "doctorInCall": "¡Tu médico ya está en la videoconsulta! Únete ahora para comenzar tu consulta.",
+      "approveRequest": "Aprobar solicitud",
+      "declineRequest": "Rechazar solicitud",
+      "confirmDecline": "¿Seguro que deseas rechazar esta solicitud de cita?"
+    },
+    "profile": {
+      "title": "Mi perfil",
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "saved": "Perfil actualizado"
+    }
+  },
+  "call": {
+    "joining": "Conectando a tu videoconsulta...",
+    "notReady": "Esta cita aún no está confirmada.",
+    "notConfigured": "El proveedor de video aún no está configurado en este entorno de demostración.",
+    "joinFailed": "No se pudo conectar a la videoconsulta. Verifica los permisos de cámara y micrófono e inténtalo de nuevo.",
+    "backToAppointment": "Volver a la cita",
+    "leaveCall": "Salir de la llamada"
+  },
+  "doctor": {
+    "pendingApproval": {
+      "pendingBadge": "Pendiente de aprobación",
+      "pendingTitle": "Tu solicitud está en revisión",
+      "pendingDescription": "Un administrador revisará tu perfil profesional. Te notificaremos por correo cuando sea aprobado.",
+      "rejectedBadge": "No aprobado",
+      "rejectedTitle": "Tu solicitud no fue aprobada",
+      "rejectedDescription": "Contacta a soporte para más información."
+    },
+    "dashboard": {
+      "welcome": "Hola, Dr(a). {name}",
+      "subtitle": "Esto es lo que tienes programado hoy.",
+      "todayTitle": "Citas de hoy",
+      "noToday": "No tienes citas programadas para hoy.",
+      "upcomingTitle": "Próximas citas",
+      "noUpcoming": "No tienes citas próximas.",
+      "monthEarnings": "Ingresos este mes",
+      "totalPatients": "Pacientes atendidos"
+    },
+    "schedule": {
+      "title": "Mi horario",
+      "subtitle": "Configura los bloques de disponibilidad semanal para tus consultas.",
+      "addWindow": "Agregar horario",
+      "day": "Día",
+      "startTime": "Hora de inicio",
+      "endTime": "Hora de fin",
+      "noWindows": "No has configurado horarios todavía.",
+      "days": {
+        "0": "Domingo",
+        "1": "Lunes",
+        "2": "Martes",
+        "3": "Miércoles",
+        "4": "Jueves",
+        "5": "Viernes",
+        "6": "Sábado"
+      }
+    },
+    "patients": {
+      "title": "Mis pacientes",
+      "empty": "Aún no has atendido pacientes.",
+      "appointmentsCount": "{count} citas",
+      "lastVisit": "Última visita"
+    },
+    "earnings": {
+      "title": "Mis ingresos",
+      "total": "Ingresos totales",
+      "thisMonth": "Este mes",
+      "consultations": "Consultas pagadas",
+      "historyTitle": "Historial de pagos",
+      "empty": "Aún no tienes pagos registrados."
+    },
+    "profile": {
+      "title": "Mi perfil profesional",
+      "licenseNumber": "Número de colegiación",
+      "durationMinutes": "Duración de la consulta (minutos)",
+      "saved": "Perfil actualizado"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Panel de administración",
+      "subtitle": "Resumen general de la plataforma.",
+      "totalPatients": "Pacientes",
+      "totalDoctors": "Médicos activos",
+      "pendingDoctors": "Solicitudes pendientes",
+      "totalAppointments": "Citas totales",
+      "appointmentsThisMonth": "Citas este mes",
+      "monthRevenue": "Comisión este mes",
+      "totalRevenue": "Comisión total"
+    },
+    "doctors": {
+      "title": "Médicos",
+      "filterPending": "Pendientes",
+      "filterApproved": "Aprobados",
+      "filterRejected": "Rechazados",
+      "filterAll": "Todos",
+      "empty": "No hay médicos en esta categoría.",
+      "licenseNumber": "Colegiación",
+      "specialties": "Especialidades",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "rejectReasonPrompt": "Motivo del rechazo (opcional)",
+      "approved": "Médico aprobado",
+      "rejected": "Médico rechazado"
+    },
+    "patients": {
+      "title": "Pacientes",
+      "empty": "No hay pacientes registrados.",
+      "appointments": "Citas",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "deactivate": "Desactivar",
+      "activate": "Activar"
+    },
+    "specialties": {
+      "title": "Especialidades",
+      "addNew": "Nueva especialidad",
+      "nameEs": "Nombre (Español)",
+      "nameEn": "Nombre (Inglés)",
+      "slug": "Identificador (slug)",
+      "empty": "No hay especialidades todavía.",
+      "delete": "Eliminar"
+    },
+    "appointments": {
+      "title": "Citas",
+      "cancel": "Cancelar cita",
+      "cancelReasonLabel": "Motivo de cancelación"
+    },
+    "payments": {
+      "title": "Pagos",
+      "grossTotal": "Total bruto",
+      "commissionTotal": "Comisión total",
+      "empty": "No hay pagos registrados.",
+      "amount": "Monto",
+      "commission": "Comisión",
+      "status": "Estado"
+    },
+    "commissions": {
+      "title": "Comisión de la plataforma",
+      "subtitle": "Porcentaje aplicado a cada consulta pagada.",
+      "currentRate": "Tasa actual",
+      "newRate": "Nueva tasa (%)",
+      "save": "Guardar tasa",
+      "saved": "Tasa de comisión actualizada"
+    }
+  }
+}

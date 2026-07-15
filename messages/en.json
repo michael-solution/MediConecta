@@ -1,0 +1,421 @@
+{
+  "common": {
+    "appName": "MediConecta",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "search": "Search",
+    "viewAll": "View all",
+    "viewDetails": "View details",
+    "approve": "Approve",
+    "reject": "Reject",
+    "confirm": "Confirm",
+    "close": "Close",
+    "download": "Download",
+    "upload": "Upload",
+    "optional": "Optional",
+    "required": "Required",
+    "yes": "Yes",
+    "no": "No",
+    "today": "Today",
+    "noResults": "No results found",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "comingSoon": "Coming soon",
+    "notConfigured": "This feature isn't configured yet in the demo environment.",
+    "notFound": "Not found",
+    "ok": "OK",
+    "toggleMenu": "Toggle menu",
+    "remove": "Remove"
+  },
+  "nav": {
+    "home": "Home",
+    "findDoctors": "Find Doctors",
+    "howItWorks": "How it works",
+    "forDoctors": "For Doctors",
+    "login": "Log in",
+    "register": "Sign up",
+    "dashboard": "Dashboard",
+    "appointments": "Appointments",
+    "profile": "Profile",
+    "logout": "Log out",
+    "schedule": "Schedule",
+    "patients": "Patients",
+    "earnings": "Earnings",
+    "adminDoctors": "Doctors",
+    "adminPatients": "Patients",
+    "adminSpecialties": "Specialties",
+    "adminAppointments": "Appointments",
+    "adminPayments": "Payments",
+    "adminCommissions": "Commissions"
+  },
+  "footer": {
+    "tagline": "Trusted online healthcare, within reach across Honduras.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "findDoctors": "Find doctors",
+    "forDoctors": "Join as a doctor",
+    "howItWorks": "How it works",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms of service",
+    "rights": "All rights reserved."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Telemedicine for Honduras",
+      "title": "See a doctor from wherever you are",
+      "subtitle": "Book appointments, pay online, and access video consultations with certified doctors in minutes.",
+      "ctaPrimary": "Find a doctor",
+      "ctaSecondary": "I'm a doctor",
+      "statsPatients": "Patients served",
+      "statsDoctors": "Certified doctors",
+      "statsSpecialties": "Specialties"
+    },
+    "features": {
+      "title": "Everything you need to take care of your health",
+      "subtitle": "A modern platform built for patients and doctors alike.",
+      "booking": {
+        "title": "Book in minutes",
+        "description": "Find available specialists and schedule your appointment in a few clicks."
+      },
+      "video": {
+        "title": "Secure video consultations",
+        "description": "Talk face-to-face with your doctor from any device, no installs required."
+      },
+      "payments": {
+        "title": "Secure online payments",
+        "description": "Pay for your consultation securely and get instant confirmation."
+      },
+      "records": {
+        "title": "History and documents",
+        "description": "Access your consultation history and medical documents whenever you need them."
+      }
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1Title": "Find your specialist",
+      "step1Description": "Filter by specialty and review verified doctor profiles.",
+      "step2Title": "Book and pay",
+      "step2Description": "Pick an available time slot and confirm your appointment with a secure payment.",
+      "step3Title": "Connect over video",
+      "step3Description": "Join your video consultation at the scheduled time from your dashboard."
+    },
+    "specialties": {
+      "title": "Available specialties",
+      "subtitle": "Connect with doctors in the areas you need."
+    },
+    "forDoctors": {
+      "title": "Are you a doctor?",
+      "subtitle": "Join MediConecta to offer online consultations, manage your schedule, and grow your practice.",
+      "cta": "Apply to join"
+    },
+    "cta": {
+      "title": "Start taking care of your health today",
+      "subtitle": "Sign up for free and book your first consultation.",
+      "button": "Create free account"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back. Enter your details to continue.",
+      "email": "Email",
+      "password": "Password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Sign up",
+      "error": "Incorrect email or password."
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Choose how you want to use MediConecta.",
+      "rolePatient": "I'm a patient",
+      "rolePatientDescription": "I want to find doctors and book consultations.",
+      "roleDoctor": "I'm a doctor",
+      "roleDoctorDescription": "I want to offer online consultations.",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "licenseNumber": "Medical license number",
+      "specialties": "Specialties",
+      "yearsExperience": "Years of experience",
+      "consultationFee": "Consultation fee (USD)",
+      "bio": "Professional bio",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "success": "Account created! Check your email to verify your account.",
+      "doctorSuccess": "Application submitted! An admin will review your profile soon.",
+      "passwordMismatch": "Passwords do not match",
+      "terms": "By signing up, you agree to our terms of service."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a reset link.",
+      "email": "Email",
+      "submit": "Send reset link",
+      "success": "If that email exists, you'll receive a password reset link.",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "password": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Reset password",
+      "success": "Password updated. You can now sign in."
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "description": "We sent you a verification link. Check your inbox to activate your account."
+    },
+    "validation": {
+      "required": "This field is required",
+      "invalidEmail": "Invalid email address",
+      "minLength": "Must be at least {min} characters"
+    }
+  },
+  "roles": {
+    "PATIENT": "Patient",
+    "DOCTOR": "Doctor",
+    "ADMIN": "Administrator"
+  },
+  "appointmentStatus": {
+    "PENDING_APPROVAL": "Pending approval",
+    "PENDING_PAYMENT": "Payment pending",
+    "CONFIRMED": "Confirmed",
+    "CANCELLED": "Cancelled",
+    "COMPLETED": "Completed",
+    "RESCHEDULED": "Rescheduled",
+    "NO_SHOW": "No show"
+  },
+  "doctorStatus": {
+    "PENDING": "Pending",
+    "APPROVED": "Approved",
+    "REJECTED": "Rejected"
+  },
+  "paymentStatus": {
+    "PENDING": "Pending",
+    "PAID": "Paid",
+    "FAILED": "Failed",
+    "REFUNDED": "Refunded"
+  },
+  "doctorsDirectory": {
+    "title": "Find your doctor",
+    "subtitle": "Filter by specialty and book your consultation.",
+    "searchPlaceholder": "Search by name...",
+    "allSpecialties": "All specialties",
+    "noResults": "No doctors matched those filters.",
+    "yearsExperience": "{years} years of experience",
+    "viewProfile": "View profile",
+    "perConsultation": "per consultation"
+  },
+  "doctorProfile": {
+    "about": "About",
+    "specialties": "Specialties",
+    "bookAppointment": "Book appointment",
+    "selectDate": "Select a date",
+    "selectTime": "Select a time",
+    "noSlotsAvailable": "No time slots available this day",
+    "reasonForVisit": "Reason for visit",
+    "reasonPlaceholder": "Briefly describe the reason for your visit (optional)",
+    "requestAppointment": "Request appointment",
+    "loginToBook": "Sign in to book",
+    "requestSent": "Request sent. The doctor will review it and we'll notify you once it's confirmed."
+  },
+  "patientPortal": {
+    "dashboard": {
+      "welcome": "Hi, {name}",
+      "subtitle": "Here's what you have scheduled.",
+      "upcomingTitle": "Upcoming appointments",
+      "noUpcoming": "You have no upcoming appointments.",
+      "findDoctorCta": "Find a doctor",
+      "viewAllAppointments": "View all my appointments"
+    },
+    "appointments": {
+      "title": "My appointments",
+      "empty": "You don't have any appointments yet.",
+      "filterAll": "All",
+      "with": "with"
+    },
+    "appointmentDetail": {
+      "title": "Appointment detail",
+      "withDoctor": "Doctor",
+      "withPatient": "Patient",
+      "dateTime": "Date and time",
+      "reason": "Reason",
+      "noReason": "Not specified",
+      "status": "Status",
+      "payment": "Payment",
+      "joinCall": "Join video consultation",
+      "callNotReady": "The video consultation will be available close to your appointment time.",
+      "payNow": "Pay now",
+      "cancelAppointment": "Cancel appointment",
+      "rescheduleAppointment": "Reschedule appointment",
+      "confirmCancel": "Are you sure you want to cancel this appointment?",
+      "cancelReasonLabel": "Cancellation reason (optional)",
+      "documentsTitle": "Documents",
+      "noDocuments": "No documents available yet.",
+      "uploadDocument": "Upload document",
+      "markCompleted": "Mark as completed",
+      "waitingForApproval": "Your request was sent. We'll notify you once the doctor reviews it.",
+      "awaitingPatientPayment": "The consultation has ended. Awaiting payment from the patient.",
+      "doctorInCall": "Your doctor is already in the video call! Join now to start your consultation.",
+      "approveRequest": "Approve request",
+      "declineRequest": "Decline request",
+      "confirmDecline": "Are you sure you want to decline this appointment request?"
+    },
+    "profile": {
+      "title": "My profile",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "saved": "Profile updated"
+    }
+  },
+  "call": {
+    "joining": "Connecting to your video consultation...",
+    "notReady": "This appointment isn't confirmed yet.",
+    "notConfigured": "The video provider isn't configured yet in this demo environment.",
+    "joinFailed": "Couldn't connect to the video call. Check your camera/microphone permissions and try again.",
+    "backToAppointment": "Back to appointment",
+    "leaveCall": "Leave call"
+  },
+  "doctor": {
+    "pendingApproval": {
+      "pendingBadge": "Pending approval",
+      "pendingTitle": "Your application is under review",
+      "pendingDescription": "An administrator will review your professional profile. We'll email you once it's approved.",
+      "rejectedBadge": "Not approved",
+      "rejectedTitle": "Your application was not approved",
+      "rejectedDescription": "Contact support for more information."
+    },
+    "dashboard": {
+      "welcome": "Hi, Dr. {name}",
+      "subtitle": "Here's what you have scheduled today.",
+      "todayTitle": "Today's appointments",
+      "noToday": "You have no appointments scheduled today.",
+      "upcomingTitle": "Upcoming appointments",
+      "noUpcoming": "You have no upcoming appointments.",
+      "monthEarnings": "Earnings this month",
+      "totalPatients": "Patients seen"
+    },
+    "schedule": {
+      "title": "My schedule",
+      "subtitle": "Configure your weekly availability windows for consultations.",
+      "addWindow": "Add time window",
+      "day": "Day",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "noWindows": "You haven't set up any time windows yet.",
+      "days": {
+        "0": "Sunday",
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday"
+      }
+    },
+    "patients": {
+      "title": "My patients",
+      "empty": "You haven't seen any patients yet.",
+      "appointmentsCount": "{count} appointments",
+      "lastVisit": "Last visit"
+    },
+    "earnings": {
+      "title": "My earnings",
+      "total": "Total earnings",
+      "thisMonth": "This month",
+      "consultations": "Paid consultations",
+      "historyTitle": "Payment history",
+      "empty": "You don't have any payments yet."
+    },
+    "profile": {
+      "title": "My professional profile",
+      "licenseNumber": "License number",
+      "durationMinutes": "Consultation duration (minutes)",
+      "saved": "Profile updated"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin dashboard",
+      "subtitle": "Platform overview.",
+      "totalPatients": "Patients",
+      "totalDoctors": "Active doctors",
+      "pendingDoctors": "Pending applications",
+      "totalAppointments": "Total appointments",
+      "appointmentsThisMonth": "Appointments this month",
+      "monthRevenue": "Commission this month",
+      "totalRevenue": "Total commission"
+    },
+    "doctors": {
+      "title": "Doctors",
+      "filterPending": "Pending",
+      "filterApproved": "Approved",
+      "filterRejected": "Rejected",
+      "filterAll": "All",
+      "empty": "No doctors in this category.",
+      "licenseNumber": "License",
+      "specialties": "Specialties",
+      "approve": "Approve",
+      "reject": "Reject",
+      "rejectReasonPrompt": "Rejection reason (optional)",
+      "approved": "Doctor approved",
+      "rejected": "Doctor rejected"
+    },
+    "patients": {
+      "title": "Patients",
+      "empty": "No patients registered.",
+      "appointments": "Appointments",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "deactivate": "Deactivate",
+      "activate": "Activate"
+    },
+    "specialties": {
+      "title": "Specialties",
+      "addNew": "New specialty",
+      "nameEs": "Name (Spanish)",
+      "nameEn": "Name (English)",
+      "slug": "Slug",
+      "empty": "No specialties yet.",
+      "delete": "Delete"
+    },
+    "appointments": {
+      "title": "Appointments",
+      "cancel": "Cancel appointment",
+      "cancelReasonLabel": "Cancellation reason"
+    },
+    "payments": {
+      "title": "Payments",
+      "grossTotal": "Gross total",
+      "commissionTotal": "Total commission",
+      "empty": "No payments recorded.",
+      "amount": "Amount",
+      "commission": "Commission",
+      "status": "Status"
+    },
+    "commissions": {
+      "title": "Platform commission",
+      "subtitle": "Percentage applied to every paid consultation.",
+      "currentRate": "Current rate",
+      "newRate": "New rate (%)",
+      "save": "Save rate",
+      "saved": "Commission rate updated"
+    }
+  }
+}

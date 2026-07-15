@@ -1,0 +1,220 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+enum DoctorStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AppointmentStatus {
+  PENDING_APPROVAL
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  RESCHEDULED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum NotificationType {
+  ACCOUNT_REGISTERED
+  EMAIL_VERIFICATION
+  APPOINTMENT_CONFIRMATION
+  APPOINTMENT_REMINDER_24H
+  APPOINTMENT_REMINDER_1H
+  APPOINTMENT_CANCELLATION
+  APPOINTMENT_RESCHEDULED
+  PAYMENT_CONFIRMATION
+  CONSULTATION_COMPLETED
+  PASSWORD_RECOVERY
+  DOCTOR_APPROVED
+  DOCTOR_REJECTED
+  NEW_BOOKING_NOTIFICATION
+  DOCTOR_JOINED_CALL
+}
+
+/// Mirrors a Supabase auth.users row; id must equal the Supabase auth user id.
+model User {
+  id        String   @id @db.Uuid
+  email     String   @unique
+  role      Role
+  name      String
+  phone     String?
+  locale    String   @default("es")
+  avatarUrl String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  doctorProfile DoctorProfile?
+
+  patientAppointments Appointment[] @relation("PatientAppointments")
+  doctorAppointments  Appointment[] @relation("DoctorAppointments")
+
+  uploadedDocuments Document[]        @relation("UploadedDocuments")
+  patientDocuments  Document[]        @relation("PatientDocuments")
+  notifications     NotificationLog[]
+
+  @@index([role])
+}
+
+model DoctorProfile {
+  userId            String       @id @db.Uuid
+  licenseNumber     String
+  bio               String?
+  yearsExperience   Int?
+  education         String?
+  consultationFee   Decimal      @default(0) @db.Decimal(10, 2)
+  currency          String       @default("usd")
+  durationMinutes   Int          @default(30)
+  status            DoctorStatus @default(PENDING)
+  rejectionReason   String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialties  DoctorSpecialty[]
+  availability DoctorAvailability[]
+
+  @@index([status])
+}
+
+model Specialty {
+  id        String   @id @default(uuid()) @db.Uuid
+  nameEs    String
+  nameEn    String
+  slug      String   @unique
+  icon      String?
+  createdAt DateTime @default(now())
+
+  doctors DoctorSpecialty[]
+}
+
+model DoctorSpecialty {
+  doctorId    String @db.Uuid
+  specialtyId String @db.Uuid
+
+  doctor    DoctorProfile @relation(fields: [doctorId], references: [userId], onDelete: Cascade)
+  specialty Specialty     @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+
+  @@id([doctorId, specialtyId])
+}
+
+model DoctorAvailability {
+  id        String   @id @default(uuid()) @db.Uuid
+  doctorId  String   @db.Uuid
+  dayOfWeek Int
+  startTime String
+  endTime   String
+  createdAt DateTime @default(now())
+
+  doctor DoctorProfile @relation(fields: [doctorId], references: [userId], onDelete: Cascade)
+
+  @@index([doctorId, dayOfWeek])
+}
+
+model Appointment {
+  id              String            @id @default(uuid()) @db.Uuid
+  patientId       String            @db.Uuid
+  doctorId        String            @db.Uuid
+  scheduledAt     DateTime
+  durationMinutes Int               @default(30)
+  status          AppointmentStatus @default(PENDING_APPROVAL)
+  reasonForVisit  String?
+  videoRoomName   String?
+  videoRoomUrl    String?
+  doctorJoinedAt  DateTime?
+  cancelReason    String?
+  cancelledAt     DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  patient User @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Cascade)
+  doctor  User @relation("DoctorAppointments", fields: [doctorId], references: [id], onDelete: Cascade)
+
+  payment   Payment?
+  documents Document[]
+
+  @@index([doctorId, scheduledAt])
+  @@index([patientId, scheduledAt])
+  @@index([status])
+}
+
+model Payment {
+  id                    String        @id @default(uuid()) @db.Uuid
+  appointmentId         String        @unique @db.Uuid
+  amount                Decimal       @db.Decimal(10, 2)
+  currency              String        @default("usd")
+  commissionAmount      Decimal       @db.Decimal(10, 2)
+  doctorEarning         Decimal       @db.Decimal(10, 2)
+  status                PaymentStatus @default(PENDING)
+  stripeSessionId       String?
+  stripePaymentIntentId String?
+  paidAt                DateTime?
+  createdAt             DateTime      @default(now())
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+model CommissionSetting {
+  id         Int      @id @default(1)
+  percentage Decimal  @default(15) @db.Decimal(5, 2)
+  updatedAt  DateTime @updatedAt
+}
+
+model Document {
+  id             String   @id @default(uuid()) @db.Uuid
+  appointmentId  String   @db.Uuid
+  uploadedById   String   @db.Uuid
+  patientId      String   @db.Uuid
+  storagePath    String
+  fileName       String
+  fileType       String
+  sizeBytes      Int?
+  createdAt      DateTime @default(now())
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  uploadedBy  User        @relation("UploadedDocuments", fields: [uploadedById], references: [id], onDelete: Cascade)
+  patient     User        @relation("PatientDocuments", fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([appointmentId])
+  @@index([patientId])
+}
+
+model NotificationLog {
+  id            String           @id @default(uuid()) @db.Uuid
+  userId        String           @db.Uuid
+  type          NotificationType
+  appointmentId String?          @db.Uuid
+  channel       String           @default("email")
+  subject       String
+  body          String
+  sentAt        DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
