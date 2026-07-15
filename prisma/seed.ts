@@ -21,17 +21,104 @@ const SPECIALTIES = [
   { nameEs: "Oftalmología", nameEn: "Ophthalmology", slug: "oftalmologia", icon: "eye" },
 ];
 
+const SAMPLE_DOCTORS = [
+  {
+    email: "doctor2@mediconecta.test",
+    name: "Ricardo Fúnez",
+    phone: "+504 9999-0011",
+    licenseNumber: "HN-20981",
+    bio: "Cardiólogo especializado en prevención y seguimiento remoto de enfermedades cardiovasculares.",
+    yearsExperience: 14,
+    consultationFee: 35,
+    specialtySlugs: ["cardiologia"],
+    avatarUrl: "https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    email: "doctor3@mediconecta.test",
+    name: "Gabriela Ochoa",
+    phone: "+504 9999-0012",
+    licenseNumber: "HN-20982",
+    bio: "Pediatra dedicada al cuidado infantil integral, desde control de niño sano hasta consultas de urgencia leve.",
+    yearsExperience: 8,
+    consultationFee: 28,
+    specialtySlugs: ["pediatria"],
+    avatarUrl: "https://images.unsplash.com/photo-1758691463393-a2aa9900af8a?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    email: "doctor4@mediconecta.test",
+    name: "Manuel Zelaya",
+    phone: "+504 9999-0013",
+    licenseNumber: "HN-20983",
+    bio: "Dermatólogo con enfoque en diagnóstico temprano de afecciones de la piel a través de teleconsulta.",
+    yearsExperience: 11,
+    consultationFee: 30,
+    specialtySlugs: ["dermatologia"],
+    avatarUrl: "https://images.unsplash.com/photo-1758691463384-771db2f192b3?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    email: "doctor5@mediconecta.test",
+    name: "Sofía Bendaña",
+    phone: "+504 9999-0014",
+    licenseNumber: "HN-20984",
+    bio: "Ginecóloga con amplia experiencia en salud reproductiva y acompañamiento prenatal a distancia.",
+    yearsExperience: 12,
+    consultationFee: 32,
+    specialtySlugs: ["ginecologia"],
+    avatarUrl: "https://images.unsplash.com/photo-1758691463333-c79215e8bc3b?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    email: "doctor6@mediconecta.test",
+    name: "Diego Paredes",
+    phone: "+504 9999-0015",
+    licenseNumber: "HN-20985",
+    bio: "Psiquiatra enfocado en ansiedad, depresión y bienestar emocional mediante terapia y seguimiento en línea.",
+    yearsExperience: 9,
+    consultationFee: 30,
+    specialtySlugs: ["psiquiatria"],
+    avatarUrl: "https://images.unsplash.com/photo-1758691461932-d0aa0ebf6b31?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    email: "doctor7@mediconecta.test",
+    name: "Valeria Handal",
+    phone: "+504 9999-0016",
+    licenseNumber: "HN-20986",
+    bio: "Nutrióloga clínica especializada en planes de alimentación personalizados y manejo de peso.",
+    yearsExperience: 7,
+    consultationFee: 22,
+    specialtySlugs: ["nutricion"],
+    avatarUrl: "https://images.unsplash.com/photo-1758691462743-f9fc9e430d39?auto=format&fit=crop&w=400&q=80",
+  },
+];
+
 async function ensureStorageBucket() {
   const { data: buckets } = await supabaseAdmin.storage.listBuckets();
+
   if (buckets?.some((b) => b.name === "documents")) {
     console.log("Storage bucket 'documents' already exists");
-    return;
-  }
-  const { error } = await supabaseAdmin.storage.createBucket("documents", { public: false });
-  if (error) {
-    console.error("Failed to create 'documents' storage bucket:", error.message);
   } else {
-    console.log("Created private storage bucket 'documents'");
+    const { error } = await supabaseAdmin.storage.createBucket("documents", { public: false });
+    if (error) {
+      console.error("Failed to create 'documents' storage bucket:", error.message);
+    } else {
+      console.log("Created private storage bucket 'documents'");
+    }
+  }
+
+  // Avatars are shown directly via <img>/next-image with no per-request auth check,
+  // so the bucket is public (unlike the private "documents" bucket above).
+  if (buckets?.some((b) => b.name === "avatars")) {
+    console.log("Storage bucket 'avatars' already exists");
+  } else {
+    const { error } = await supabaseAdmin.storage.createBucket("avatars", {
+      public: true,
+      fileSizeLimit: "5MB",
+      allowedMimeTypes: ["image/png", "image/jpeg", "image/webp", "image/gif"],
+    });
+    if (error) {
+      console.error("Failed to create 'avatars' storage bucket:", error.message);
+    } else {
+      console.log("Created public storage bucket 'avatars'");
+    }
   }
 }
 
@@ -96,6 +183,10 @@ async function main() {
       locale: "es",
     },
   });
+  await prisma.user.update({
+    where: { id: doctorId },
+    data: { avatarUrl: "https://images.unsplash.com/photo-1758691462651-611d730c5272?auto=format&fit=crop&w=400&q=80" },
+  });
   await prisma.doctorProfile.upsert({
     where: { userId: doctorId },
     update: {},
@@ -128,6 +219,55 @@ async function main() {
     });
   }
   console.log("Seeded approved doctor: doctor@mediconecta.test /", DEMO_PASSWORD);
+
+  // Additional showcase doctors — real portrait photos, varied specialties, all pre-approved
+  for (const sample of SAMPLE_DOCTORS) {
+    const sampleId = await ensureAuthUser(sample.email, sample.name, "DOCTOR", { doctorStatus: "APPROVED" });
+    await prisma.user.upsert({
+      where: { id: sampleId },
+      update: { avatarUrl: sample.avatarUrl },
+      create: {
+        id: sampleId,
+        email: sample.email,
+        name: sample.name,
+        phone: sample.phone,
+        role: "DOCTOR",
+        locale: "es",
+        avatarUrl: sample.avatarUrl,
+      },
+    });
+    await prisma.doctorProfile.upsert({
+      where: { userId: sampleId },
+      update: {},
+      create: {
+        userId: sampleId,
+        licenseNumber: sample.licenseNumber,
+        bio: sample.bio,
+        yearsExperience: sample.yearsExperience,
+        consultationFee: sample.consultationFee,
+        currency: "usd",
+        durationMinutes: 30,
+        status: "APPROVED",
+        specialties: {
+          create: sample.specialtySlugs.map((slug) => ({
+            specialtyId: specialtyRecords.find((s) => s.slug === slug)!.id,
+          })),
+        },
+      },
+    });
+    const hasAvailability = await prisma.doctorAvailability.findFirst({ where: { doctorId: sampleId } });
+    if (!hasAvailability) {
+      await prisma.doctorAvailability.createMany({
+        data: [1, 2, 3, 4, 5].map((dayOfWeek) => ({
+          doctorId: sampleId,
+          dayOfWeek,
+          startTime: "08:00",
+          endTime: "16:00",
+        })),
+      });
+    }
+    console.log(`Seeded showcase doctor: ${sample.email} /`, DEMO_PASSWORD);
+  }
 
   // Sample patient
   const patientId = await ensureAuthUser("patient@mediconecta.test", "Carlos Martínez", "PATIENT");

@@ -8,12 +8,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea, Label } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
+import { Avatar } from "@/components/ui/avatar";
 import { FullPageSpinner, Spinner } from "@/components/ui/spinner";
 import { useDoctor, useDoctorAvailability } from "@/lib/queries/doctors";
 import { useCreateAppointment } from "@/lib/queries/appointments";
 import { useCurrentUser } from "@/lib/queries/me";
 import { formatCurrency, cn } from "@/lib/utils";
-import { User, GraduationCap, Calendar as CalendarIcon, Clock } from "lucide-react";
+import { GraduationCap, Calendar as CalendarIcon, Clock } from "lucide-react";
 
 // The platform targets Honduras only — the day picker must reflect Honduras' calendar day,
 // not the patient's browser timezone, or its date tabs can silently drift to the wrong
@@ -77,7 +78,7 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
   }
 
   if (isLoading) return <FullPageSpinner />;
-  if (!doctor) return <p className="py-20 text-center text-slate-500">{tCommon("notFound")}</p>;
+  if (!doctor) return <p className="py-20 text-center text-white/60">{tCommon("notFound")}</p>;
 
   const isPatient = currentUser?.role === "PATIENT";
   const isBooking = createAppointment.isPending;
@@ -87,13 +88,11 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <div className="flex items-start gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
-              <User className="h-8 w-8" />
-            </div>
+            <Avatar src={doctor.user.avatarUrl} name={doctor.user.name} size="xl" />
             <div>
-              <h1 className="text-2xl font-bold text-brand-950">Dr. {doctor.user.name}</h1>
+              <h1 className="text-2xl font-bold text-white">Dr. {doctor.user.name}</h1>
               {doctor.yearsExperience != null && (
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-white/60">
                   <GraduationCap className="h-4 w-4" />
                   {tDir("yearsExperience", { years: doctor.yearsExperience })}
                 </p>
@@ -110,8 +109,8 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
 
           {doctor.bio && (
             <div className="mt-8">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{t("about")}</h2>
-              <p className="mt-2 whitespace-pre-line text-slate-700">{doctor.bio}</p>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-white/40">{t("about")}</h2>
+              <p className="mt-2 whitespace-pre-line text-white/70">{doctor.bio}</p>
             </div>
           )}
         </div>
@@ -120,15 +119,15 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
           <Card className="sticky top-24">
             <CardContent className="space-y-5">
               <div className="flex items-baseline justify-between">
-                <span className="text-2xl font-bold text-brand-950">
+                <span className="text-2xl font-bold text-white">
                   {formatCurrency(doctor.consultationFee, doctor.currency)}
                 </span>
-                <span className="text-xs text-slate-400">{tDir("perConsultation")}</span>
+                <span className="text-xs text-white/40">{tDir("perConsultation")}</span>
               </div>
 
               {!currentUser ? (
                 <Link href="/login">
-                  <Button className="w-full">{t("loginToBook")}</Button>
+                  <Button variant="accent" className="w-full">{t("loginToBook")}</Button>
                 </Link>
               ) : !isPatient ? (
                 <Alert variant="info">{t("loginToBook")}</Alert>
@@ -151,7 +150,7 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
                             }}
                             className={cn(
                               "flex min-w-[3.25rem] flex-col items-center rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors",
-                              active ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 text-slate-600 hover:border-brand-300"
+                              active ? "border-amber-400 bg-amber-400 text-brand-950" : "border-white/15 bg-white/5 text-white/70 hover:border-white/30"
                             )}
                           >
                             <span className="uppercase">
@@ -174,7 +173,7 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
                     {loadingSlots ? (
                       <Spinner />
                     ) : !slots || slots.length === 0 ? (
-                      <p className="text-sm text-slate-400">{t("noSlotsAvailable")}</p>
+                      <p className="text-sm text-white/40">{t("noSlotsAvailable")}</p>
                     ) : (
                       <div className="grid grid-cols-3 gap-1.5">
                         {slots.map((slot) => {
@@ -185,7 +184,7 @@ export default function DoctorProfilePage({ params }: { params: Promise<{ id: st
                               onClick={() => setSelectedSlot(slot)}
                               className={cn(
                                 "rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors",
-                                active ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 text-slate-600 hover:border-brand-300"
+                                active ? "border-amber-400 bg-amber-400 text-brand-950" : "border-white/15 bg-white/5 text-white/70 hover:border-white/30"
                               )}
                             >
                               {new Date(slot).toLocaleTimeString(locale, {

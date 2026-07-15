@@ -11,6 +11,7 @@ import { Input, Label, FieldError } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
 import { FullPageSpinner } from "@/components/ui/spinner";
+import { AuthShell, AuthHeader } from "@/components/layout/auth-shell";
 import { createClient } from "@/lib/supabase/client";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 import { Stethoscope } from "lucide-react";
@@ -58,12 +59,8 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-16">
-      <div className="mb-8 text-center">
-        <Stethoscope className="mx-auto h-9 w-9 text-brand-600" />
-        <h1 className="mt-4 text-2xl font-bold text-brand-950">{t("title")}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t("subtitle")}</p>
-      </div>
+    <AuthShell>
+      <AuthHeader icon={<Stethoscope className="h-7 w-7 text-amber-400" />} title={t("title")} subtitle={t("subtitle")} />
 
       <Card>
         <CardContent>
@@ -79,7 +76,7 @@ function LoginForm() {
             <div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="password">{t("password")}</Label>
-                <Link href="/forgot-password" className="text-xs font-medium text-brand-600 hover:text-brand-700">
+                <Link href="/forgot-password" className="text-xs font-medium text-brand-300 hover:text-brand-200">
                   {t("forgotPassword")}
                 </Link>
               </div>
@@ -87,19 +84,19 @@ function LoginForm() {
               <FieldError>{errors.password?.message}</FieldError>
             </div>
 
-            <Button type="submit" className="w-full" isLoading={isSubmitting}>
+            <Button type="submit" className="w-full" variant="accent" isLoading={isSubmitting}>
               {t("submit")}
             </Button>
           </form>
         </CardContent>
       </Card>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-white/50">
         {t("noAccount")}{" "}
-        <Link href="/register" className="font-medium text-brand-600 hover:text-brand-700">
+        <Link href="/register" className="font-medium text-brand-300 hover:text-brand-200">
           {t("createAccount")}
         </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }

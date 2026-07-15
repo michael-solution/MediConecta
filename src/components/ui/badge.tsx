@@ -2,11 +2,11 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  brand: "bg-brand-50 text-brand-700 ring-brand-600/20",
-  success: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
-  warning: "bg-amber-50 text-amber-700 ring-amber-600/20",
-  danger: "bg-red-50 text-red-700 ring-red-600/20",
-  neutral: "bg-slate-100 text-slate-700 ring-slate-500/20",
+  brand: "bg-brand-400/15 text-brand-200 ring-brand-300/30",
+  success: "bg-emerald-400/15 text-emerald-300 ring-emerald-400/30",
+  warning: "bg-amber-400/15 text-amber-300 ring-amber-400/30",
+  danger: "bg-red-400/15 text-red-300 ring-red-400/30",
+  neutral: "bg-white/10 text-white/70 ring-white/20",
 };
 
 export function Badge({

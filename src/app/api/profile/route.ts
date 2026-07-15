@@ -16,8 +16,12 @@ export async function PATCH(request: Request) {
     if (!parsed.success) {
       return NextResponse.json({ error: "invalid_input", details: parsed.error.flatten() }, { status: 400 });
     }
+    const { dateOfBirth, ...rest } = parsed.data;
     name = parsed.data.name;
-    await prisma.user.update({ where: { id: user.id }, data: parsed.data });
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { ...rest, dateOfBirth: dateOfBirth ? new Date(dateOfBirth) : dateOfBirth === null ? null : undefined },
+    });
   } else {
     const parsed = updateDoctorProfileSchema.safeParse(json);
     if (!parsed.success) {

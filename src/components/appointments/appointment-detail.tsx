@@ -72,7 +72,7 @@ export function AppointmentDetail({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (isLoading) return <FullPageSpinner />;
-  if (!appointment) return <p className="py-20 text-center text-slate-500">{tCommon("notFound")}</p>;
+  if (!appointment) return <p className="py-20 text-center text-white/60">{tCommon("notFound")}</p>;
 
   const counterpart = viewerRole === "PATIENT" ? appointment.doctor : appointment.patient;
   const counterpartLabel = viewerRole === "PATIENT" ? `Dr. ${counterpart.name}` : counterpart.name;
@@ -143,9 +143,9 @@ export function AppointmentDetail({
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-4xl">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
+        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
         <AppointmentStatusBadge status={appointment.status} />
       </div>
 
@@ -158,14 +158,14 @@ export function AppointmentDetail({
       <Card className="mt-4">
         <CardContent className="space-y-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+            <p className="text-xs font-medium uppercase tracking-wide text-white/40">
               {viewerRole === "PATIENT" ? t("withDoctor") : t("withPatient")}
             </p>
-            <p className="mt-1 font-medium text-brand-950">{counterpartLabel}</p>
+            <p className="mt-1 font-medium text-white">{counterpartLabel}</p>
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{t("dateTime")}</p>
-            <p className="mt-1 text-brand-950">
+            <p className="text-xs font-medium uppercase tracking-wide text-white/40">{t("dateTime")}</p>
+            <p className="mt-1 text-white">
               {new Date(appointment.scheduledAt).toLocaleString(locale, {
                 dateStyle: "full",
                 timeStyle: "short",
@@ -174,13 +174,13 @@ export function AppointmentDetail({
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{t("reason")}</p>
-            <p className="mt-1 text-brand-950">{appointment.reasonForVisit || t("noReason")}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-white/40">{t("reason")}</p>
+            <p className="mt-1 text-white">{appointment.reasonForVisit || t("noReason")}</p>
           </div>
           {appointment.payment && (
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{t("payment")}</p>
-              <p className="mt-1 text-brand-950">
+              <p className="text-xs font-medium uppercase tracking-wide text-white/40">{t("payment")}</p>
+              <p className="mt-1 text-white">
                 {formatCurrency(appointment.payment.amount, appointment.payment.currency)} ·{" "}
                 {tPaymentStatus(appointment.payment.status as never)}
               </p>
@@ -261,7 +261,7 @@ export function AppointmentDetail({
 
       <div className="mt-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-brand-950">{t("documentsTitle")}</h2>
+          <h2 className="text-lg font-semibold text-white">{t("documentsTitle")}</h2>
           {viewerRole === "DOCTOR" && (
             <>
               <input ref={fileInputRef} type="file" className="hidden" onChange={handleUpload} />
@@ -274,18 +274,18 @@ export function AppointmentDetail({
         </div>
 
         {appointment.documents.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-400">{t("noDocuments")}</p>
+          <p className="mt-3 text-sm text-white/40">{t("noDocuments")}</p>
         ) : (
           <div className="mt-3 space-y-2">
             {appointment.documents.map((doc: { id: string; fileName: string }) => (
               <Card key={doc.id} className="flex items-center justify-between p-3">
-                <div className="flex items-center gap-2 text-sm text-brand-950">
-                  <FileText className="h-4 w-4 text-brand-500" />
+                <div className="flex items-center gap-2 text-sm text-white">
+                  <FileText className="h-4 w-4 text-brand-300" />
                   {doc.fileName}
                 </div>
                 <button
                   onClick={() => downloadDocument(doc.id)}
-                  className="flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-700"
+                  className="flex items-center gap-1 text-xs font-medium text-brand-300 hover:text-brand-200"
                 >
                   <Download className="h-3.5 w-3.5" />
                 </button>
@@ -296,7 +296,7 @@ export function AppointmentDetail({
       </div>
 
       <Modal open={cancelOpen} onClose={() => setCancelOpen(false)} title={t("cancelAppointment")}>
-        <p className="text-sm text-slate-600">{t("confirmCancel")}</p>
+        <p className="text-sm text-white/70">{t("confirmCancel")}</p>
         <div className="mt-4">
           <Label htmlFor="cancelReason">{t("cancelReasonLabel")}</Label>
           <Input id="cancelReason" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} />
@@ -330,7 +330,7 @@ export function AppointmentDetail({
       </Modal>
 
       <Modal open={declineOpen} onClose={() => setDeclineOpen(false)} title={t("declineRequest")}>
-        <p className="text-sm text-slate-600">{t("confirmDecline")}</p>
+        <p className="text-sm text-white/70">{t("confirmDecline")}</p>
         <div className="mt-4">
           <Label htmlFor="declineReason">{t("cancelReasonLabel")}</Label>
           <Input id="declineReason" value={declineReason} onChange={(e) => setDeclineReason(e.target.value)} />

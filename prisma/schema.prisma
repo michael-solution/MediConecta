@@ -67,6 +67,14 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // Patient-only medical profile fields (optional; unused for DOCTOR/ADMIN roles)
+  dateOfBirth           DateTime? @db.Date
+  bloodType             String?
+  allergies             String?
+  medicalHistory        String?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+
   doctorProfile DoctorProfile?
 
   patientAppointments Appointment[] @relation("PatientAppointments")

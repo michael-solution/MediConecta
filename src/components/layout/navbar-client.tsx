@@ -2,21 +2,22 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Link, useRouter } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/avatar";
 import { createClient } from "@/lib/supabase/client";
-import { Menu, X, LogOut, LayoutDashboard, Stethoscope } from "lucide-react";
+import { Menu, X, LogOut, LayoutDashboard, Stethoscope, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type NavUser = { name: string; role: "PATIENT" | "DOCTOR" | "ADMIN" } | null;
+type NavUser = { name: string; role: "PATIENT" | "DOCTOR" | "ADMIN"; avatarUrl: string | null } | null;
 
 export function NavbarClient({ user }: { user: NavUser }) {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const dashboardHref =
     user?.role === "DOCTOR" ? "/doctor/dashboard" : user?.role === "ADMIN" ? "/admin/dashboard" : "/patient/dashboard";
@@ -28,74 +29,68 @@ export function NavbarClient({ user }: { user: NavUser }) {
     router.refresh();
   }
 
-  const links = [
-    { href: "/doctors", label: t("findDoctors") },
-    { href: "/#how-it-works", label: t("howItWorks") },
-  ];
-
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-950/95 backdrop-blur supports-[backdrop-filter]:bg-brand-950/90">
+    <header className="glass-nav sticky top-0 z-40 rounded-none border-x-0 border-t-0">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white">
-          <Stethoscope className="h-6 w-6 text-brand-300" />
+          <Stethoscope className="h-6 w-6 text-amber-400" />
           MediConecta
         </Link>
-
-        <nav className="hidden items-center gap-6 md:flex">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-sm font-medium text-white/80 transition-colors hover:text-white">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
 
         <div className="hidden items-center gap-3 md:flex">
           <LocaleSwitcher variant="dark" />
           {user ? (
-            <div className="relative">
-              <button
-                onClick={() => setMenuOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm font-medium text-white hover:bg-white/20"
-              >
-                <LayoutDashboard className="h-4 w-4" />
-                {user.name.split(" ")[0]}
-              </button>
-              {menuOpen && (
-                <div
-                  className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
-                  onMouseLeave={() => setMenuOpen(false)}
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger asChild>
+                <button className="flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3 text-sm font-medium text-white transition-colors hover:bg-white/20">
+                  <Avatar src={user.avatarUrl} name={user.name} size="sm" />
+                  {user.name.split(" ")[0]}
+                  <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+                </button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                  align="end"
+                  sideOffset={8}
+                  className="glass-strong z-50 w-52 overflow-hidden rounded-xl p-1 text-sm text-white shadow-2xl"
                 >
-                  <Link
-                    href={dashboardHref}
-                    className="block px-4 py-2 text-sm text-brand-950 hover:bg-brand-50"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {t("dashboard")}
-                  </Link>
-                  <Link
-                    href={`${dashboardHref.split("/").slice(0, 2).join("/")}/profile`}
-                    className="block px-4 py-2 text-sm text-brand-950 hover:bg-brand-50"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {t("profile")}
-                  </Link>
-                  <button
+                  <DropdownMenu.Item asChild>
+                    <Link
+                      href={dashboardHref}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 outline-none data-[highlighted]:bg-white/10"
+                    >
+                      <LayoutDashboard className="h-4 w-4" />
+                      {t("dashboard")}
+                    </Link>
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item asChild>
+                    <Link
+                      href={`${dashboardHref.split("/").slice(0, 2).join("/")}/profile`}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 outline-none data-[highlighted]:bg-white/10"
+                    >
+                      {t("profile")}
+                    </Link>
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Separator className="my-1 h-px bg-white/10" />
+                  <DropdownMenu.Item
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+                    className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-red-300 outline-none data-[highlighted]:bg-red-500/10"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     {t("logout")}
-                  </button>
-                </div>
-              )}
-            </div>
+                  </DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
           ) : (
             <>
               <Link href="/login" className="text-sm font-medium text-white/90 hover:text-white">
                 {t("login")}
               </Link>
               <Link href="/register">
-                <Button size="sm">{t("register")}</Button>
+                <Button size="sm" variant="accent">
+                  {t("register")}
+                </Button>
               </Link>
             </>
           )}
@@ -112,16 +107,6 @@ export function NavbarClient({ user }: { user: NavUser }) {
 
       <div className={cn("border-t border-white/10 md:hidden", open ? "block" : "hidden")}>
         <div className="space-y-1 px-4 py-3">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-white/90 hover:bg-white/10"
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </Link>
-          ))}
           <div className="pt-2">
             <LocaleSwitcher variant="dark" />
           </div>
@@ -144,12 +129,14 @@ export function NavbarClient({ user }: { user: NavUser }) {
           ) : (
             <div className="flex gap-2 pt-2">
               <Link href="/login" className="flex-1">
-                <Button variant="outline" className="w-full bg-transparent text-white">
+                <Button variant="outline" className="w-full">
                   {t("login")}
                 </Button>
               </Link>
               <Link href="/register" className="flex-1">
-                <Button className="w-full">{t("register")}</Button>
+                <Button variant="accent" className="w-full">
+                  {t("register")}
+                </Button>
               </Link>
             </div>
           )}

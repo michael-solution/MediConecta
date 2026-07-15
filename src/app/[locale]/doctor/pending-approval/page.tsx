@@ -22,17 +22,17 @@ export default async function PendingApprovalPage({
       <Card className="w-full">
         <CardContent className="flex flex-col items-center py-10">
           {isRejected ? (
-            <XCircle className="h-12 w-12 text-red-500" />
+            <XCircle className="h-12 w-12 text-red-400" />
           ) : (
-            <Clock className="h-12 w-12 text-brand-500" />
+            <Clock className="h-12 w-12 text-brand-300" />
           )}
           <Badge variant={isRejected ? "danger" : "warning"} className="mt-4">
             {isRejected ? t("rejectedBadge") : t("pendingBadge")}
           </Badge>
-          <h1 className="mt-4 text-xl font-bold text-brand-950">
+          <h1 className="mt-4 text-xl font-bold text-white">
             {isRejected ? t("rejectedTitle") : t("pendingTitle")}
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-white/60">
             {isRejected ? profile?.rejectionReason || t("rejectedDescription") : t("pendingDescription")}
           </p>
         </CardContent>

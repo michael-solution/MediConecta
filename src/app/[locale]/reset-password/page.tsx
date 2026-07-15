@@ -10,6 +10,7 @@ import { Input, Label, FieldError } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
 import { FullPageSpinner } from "@/components/ui/spinner";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { createClient } from "@/lib/supabase/client";
 import { resetPasswordSchema } from "@/lib/validations/auth";
 import { KeyRound, CheckCircle2 } from "lucide-react";
@@ -59,29 +60,35 @@ export default function ResetPasswordPage() {
 
   if (!hasSession) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-4 text-center">
-        <Alert variant="error">{t("title")}</Alert>
-        <Link href="/forgot-password" className="mt-6 text-sm font-medium text-brand-600 hover:text-brand-700">
-          {t("submit")}
-        </Link>
-      </div>
+      <AuthShell>
+        <div className="flex flex-col items-center text-center">
+          <Alert variant="error">{t("title")}</Alert>
+          <Link href="/forgot-password" className="mt-6 text-sm font-medium text-brand-300 hover:text-brand-200">
+            {t("submit")}
+          </Link>
+        </div>
+      </AuthShell>
     );
   }
 
   if (success) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-4 text-center">
-        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <p className="mt-4 text-brand-950">{t("success")}</p>
-      </div>
+      <AuthShell>
+        <div className="glass flex flex-col items-center rounded-2xl px-6 py-12 text-center">
+          <CheckCircle2 className="h-12 w-12 text-emerald-400" />
+          <p className="mt-4 text-white">{t("success")}</p>
+        </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-16">
+    <AuthShell>
       <div className="mb-8 text-center">
-        <KeyRound className="mx-auto h-9 w-9 text-brand-600" />
-        <h1 className="mt-4 text-2xl font-bold text-brand-950">{t("title")}</h1>
+        <div className="glass mx-auto flex h-14 w-14 items-center justify-center rounded-2xl">
+          <KeyRound className="h-7 w-7 text-amber-400" />
+        </div>
+        <h1 className="mt-4 text-2xl font-bold text-white">{t("title")}</h1>
       </div>
 
       <Card>
@@ -98,12 +105,12 @@ export default function ResetPasswordPage() {
               <Input id="confirmPassword" type="password" autoComplete="new-password" {...register("confirmPassword")} />
               <FieldError>{errors.confirmPassword?.message}</FieldError>
             </div>
-            <Button type="submit" className="w-full" isLoading={isSubmitting}>
+            <Button type="submit" className="w-full" variant="accent" isLoading={isSubmitting}>
               {t("submit")}
             </Button>
           </form>
         </CardContent>
       </Card>
-    </div>
+    </AuthShell>
   );
 }

@@ -3,9 +3,9 @@ import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  success: { classes: "bg-emerald-50 text-emerald-800 ring-emerald-600/20", Icon: CheckCircle2 },
-  error: { classes: "bg-red-50 text-red-800 ring-red-600/20", Icon: AlertCircle },
-  info: { classes: "bg-brand-50 text-brand-800 ring-brand-600/20", Icon: Info },
+  success: { classes: "bg-emerald-400/10 text-emerald-200 ring-emerald-400/25", Icon: CheckCircle2 },
+  error: { classes: "bg-red-400/10 text-red-200 ring-red-400/25", Icon: AlertCircle },
+  info: { classes: "bg-brand-400/10 text-brand-100 ring-brand-300/25", Icon: Info },
 };
 
 export function Alert({
@@ -18,7 +18,7 @@ export function Alert({
   return (
     <div
       role="alert"
-      className={cn("flex items-start gap-2.5 rounded-lg p-3.5 text-sm ring-1 ring-inset", classes, className)}
+      className={cn("flex items-start gap-2.5 rounded-xl p-3.5 text-sm ring-1 ring-inset backdrop-blur-sm", classes, className)}
       {...props}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />

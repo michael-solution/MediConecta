@@ -54,7 +54,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={`${geistSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-white text-brand-950">
+      <body className="flex min-h-full flex-col text-slate-100">
         <NextIntlClientProvider>
           <QueryProvider>
             <Navbar />

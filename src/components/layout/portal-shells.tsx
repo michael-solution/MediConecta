@@ -21,7 +21,7 @@ export function PatientPortalShell({ children }: { children: ReactNode }) {
 
   const navItems = [
     { href: "/patient/dashboard", label: t("dashboard"), Icon: LayoutDashboard },
-    { href: "/doctors", label: t("findDoctors"), Icon: Stethoscope },
+    { href: "/patient/doctors", label: t("findDoctors"), Icon: Stethoscope },
     { href: "/patient/appointments", label: t("appointments"), Icon: CalendarDays },
     { href: "/patient/profile", label: t("profile"), Icon: UserCog },
   ];

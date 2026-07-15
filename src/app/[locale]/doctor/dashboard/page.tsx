@@ -56,61 +56,61 @@ export default async function DoctorDashboardPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-950">{t("welcome", { name: user.name.split(" ")[0] })}</h1>
-      <p className="mt-1 text-slate-500">{t("subtitle")}</p>
+      <h1 className="text-2xl font-bold text-white">{t("welcome", { name: user.name.split(" ")[0] })}</h1>
+      <p className="mt-1 text-white/60">{t("subtitle")}</p>
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white">
               <CalendarDays className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400">{t("todayTitle")}</p>
-              <p className="text-xl font-bold text-brand-950">{todayAppointments.length}</p>
+              <p className="text-xs text-white/40">{t("todayTitle")}</p>
+              <p className="text-xl font-bold text-white">{todayAppointments.length}</p>
             </div>
           </div>
         </Card>
         <Card className="p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-500 text-brand-950">
               <Wallet className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400">{t("monthEarnings")}</p>
-              <p className="text-xl font-bold text-brand-950">{formatCurrency(monthEarnings)}</p>
+              <p className="text-xs text-white/40">{t("monthEarnings")}</p>
+              <p className="text-xl font-bold text-white">{formatCurrency(monthEarnings)}</p>
             </div>
           </div>
         </Card>
         <Card className="p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-400 to-red-500 text-white">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400">{t("totalPatients")}</p>
-              <p className="text-xl font-bold text-brand-950">{distinctPatients.length}</p>
+              <p className="text-xs text-white/40">{t("totalPatients")}</p>
+              <p className="text-xl font-bold text-white">{distinctPatients.length}</p>
             </div>
           </div>
         </Card>
       </div>
 
-      <h2 className="mt-8 text-lg font-semibold text-brand-950">{t("todayTitle")}</h2>
+      <h2 className="mt-8 text-lg font-semibold text-white">{t("todayTitle")}</h2>
       {todayAppointments.length === 0 ? (
         <Card className="mt-4">
-          <CardContent className="py-8 text-center text-slate-500">{t("noToday")}</CardContent>
+          <CardContent className="py-8 text-center text-white/60">{t("noToday")}</CardContent>
         </Card>
       ) : (
         <div className="mt-4 space-y-3">
           {todayAppointments.map((appt) => (
             <Link key={appt.id} href={`/doctor/appointments/${appt.id}`}>
-              <Card className="p-4 transition-shadow hover:shadow-md">
+              <Card className="p-4 transition-transform hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-brand-950">
+                    <p className="font-medium text-white">
                       {tAppt("with")} {appt.patient.name}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-white/60">
                       {appt.scheduledAt.toLocaleString(locale, { timeStyle: "short", timeZone: "America/Tegucigalpa" })}
                     </p>
                   </div>
@@ -122,22 +122,22 @@ export default async function DoctorDashboardPage({
         </div>
       )}
 
-      <h2 className="mt-8 text-lg font-semibold text-brand-950">{t("upcomingTitle")}</h2>
+      <h2 className="mt-8 text-lg font-semibold text-white">{t("upcomingTitle")}</h2>
       {upcoming.length === 0 ? (
         <Card className="mt-4">
-          <CardContent className="py-8 text-center text-slate-500">{t("noUpcoming")}</CardContent>
+          <CardContent className="py-8 text-center text-white/60">{t("noUpcoming")}</CardContent>
         </Card>
       ) : (
         <div className="mt-4 space-y-3">
           {upcoming.map((appt) => (
             <Link key={appt.id} href={`/doctor/appointments/${appt.id}`}>
-              <Card className="p-4 transition-shadow hover:shadow-md">
+              <Card className="p-4 transition-transform hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-brand-950">
+                    <p className="font-medium text-white">
                       {tAppt("with")} {appt.patient.name}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-white/60">
                       {appt.scheduledAt.toLocaleString(locale, {
                         dateStyle: "medium",
                         timeStyle: "short",

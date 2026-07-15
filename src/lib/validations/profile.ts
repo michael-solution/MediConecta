@@ -3,6 +3,12 @@ import { z } from "zod";
 export const updateProfileSchema = z.object({
   name: z.string().min(2).max(120),
   phone: z.string().min(6).max(30),
+  dateOfBirth: z.string().max(10).optional().nullable(),
+  bloodType: z.string().max(10).optional().nullable(),
+  allergies: z.string().max(1000).optional().nullable(),
+  medicalHistory: z.string().max(4000).optional().nullable(),
+  emergencyContactName: z.string().max(120).optional().nullable(),
+  emergencyContactPhone: z.string().max(30).optional().nullable(),
 });
 
 export const updateDoctorProfileSchema = updateProfileSchema.extend({

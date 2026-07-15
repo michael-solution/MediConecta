@@ -32,15 +32,15 @@ export default function AdminCommissionsPage() {
   if (isLoading) return <FullPageSpinner />;
 
   return (
-    <div className="mx-auto max-w-lg">
-      <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
-      <p className="mt-1 text-slate-500">{t("subtitle")}</p>
+    <div className="mx-auto max-w-2xl">
+      <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
+      <p className="mt-1 text-white/60">{t("subtitle")}</p>
 
       <Card className="mt-6">
         <CardContent>
-          <div className="mb-4 flex items-center gap-2 text-sm text-slate-500">
-            <Percent className="h-4 w-4" />
-            {t("currentRate")}: <span className="font-semibold text-brand-950">{setting?.percentage}%</span>
+          <div className="mb-4 flex items-center gap-2 text-sm text-white/60">
+            <Percent className="h-4 w-4 text-brand-300" />
+            {t("currentRate")}: <span className="font-semibold text-white">{setting?.percentage}%</span>
           </div>
 
           <form onSubmit={handleSave} className="space-y-4">

@@ -43,7 +43,7 @@ export default function AdminAppointmentsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
+      <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
@@ -52,7 +52,9 @@ export default function AdminAppointmentsPage() {
             onClick={() => setFilter(f)}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-              filter === f ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 text-slate-600 hover:border-brand-300"
+              filter === f
+                ? "border-amber-400 bg-amber-400 text-brand-950"
+                : "border-white/15 bg-white/5 text-white/70 hover:border-white/30"
             )}
           >
             {f === "ALL" ? tPatientAppt("filterAll") : tStatus(f)}
@@ -64,16 +66,16 @@ export default function AdminAppointmentsPage() {
         {isLoading ? (
           <FullPageSpinner />
         ) : !appointments || appointments.length === 0 ? (
-          <p className="py-10 text-center text-slate-500">{tPatientAppt("empty")}</p>
+          <p className="py-10 text-center text-white/60">{tPatientAppt("empty")}</p>
         ) : (
           <div className="space-y-3">
             {(appointments as AdminAppointment[]).map((appt) => (
               <Card key={appt.id} className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="font-medium text-brand-950">
+                  <p className="font-medium text-white">
                     {appt.patient.name} · Dr. {appt.doctor.name}
                   </p>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-white/60">
                     {new Date(appt.scheduledAt).toLocaleString(locale, {
                       dateStyle: "medium",
                       timeStyle: "short",

@@ -77,7 +77,9 @@
       "ctaSecondary": "Soy médico",
       "statsPatients": "Pacientes atendidos",
       "statsDoctors": "Médicos certificados",
-      "statsSpecialties": "Especialidades"
+      "statsSpecialties": "Especialidades",
+      "floatConfirmed": "Cita confirmada",
+      "floatReminder": "Recordatorio enviado"
     },
     "features": {
       "title": "Todo lo que necesitas para cuidar tu salud",
@@ -92,7 +94,7 @@
       },
       "payments": {
         "title": "Pagos en línea seguros",
-        "description": "Paga tu consulta de forma segura y recibe tu confirmación al instante."
+        "description": "Paga tu consulta de forma segura una vez finalizada, sin sorpresas ni compromisos por adelantado."
       },
       "records": {
         "title": "Historial y documentos",
@@ -103,10 +105,14 @@
       "title": "Cómo funciona",
       "step1Title": "Busca tu especialista",
       "step1Description": "Filtra por especialidad y revisa perfiles de médicos verificados.",
-      "step2Title": "Agenda y paga",
-      "step2Description": "Elige un horario disponible y confirma tu cita con un pago seguro.",
+      "step2Title": "Solicita y el médico aprueba",
+      "step2Description": "Elige un horario disponible; el médico revisa y aprueba tu solicitud antes de la consulta.",
       "step3Title": "Conéctate por video",
-      "step3Description": "Ingresa a tu videoconsulta a la hora programada desde tu panel."
+      "step3Description": "Ingresa a tu videoconsulta a la hora programada y paga de forma segura al finalizar."
+    },
+    "doctorsCarousel": {
+      "title": "Conoce a nuestros especialistas",
+      "subtitle": "Médicos certificados, verificados y listos para atenderte por videoconsulta."
     },
     "specialties": {
       "title": "Especialidades disponibles",
@@ -240,13 +246,27 @@
       "upcomingTitle": "Próximas citas",
       "noUpcoming": "No tienes citas próximas.",
       "findDoctorCta": "Buscar un médico",
-      "viewAllAppointments": "Ver todas mis citas"
+      "viewAllAppointments": "Ver todas mis citas",
+      "totalAppointments": "Total de citas",
+      "upcomingCount": "Próximas",
+      "completedCount": "Completadas",
+      "cancelledCount": "Canceladas",
+      "doctorsSeen": "Médicos consultados",
+      "totalSpent": "Total gastado"
     },
     "appointments": {
       "title": "Mis citas",
       "empty": "Aún no tienes citas.",
       "filterAll": "Todas",
-      "with": "con"
+      "with": "con",
+      "columnDoctor": "Médico",
+      "columnDateTime": "Fecha y hora",
+      "columnStatus": "Estado",
+      "columnPayment": "Pago",
+      "columnReason": "Motivo",
+      "notSpecified": "No especificado",
+      "noPayment": "—",
+      "view": "Ver"
     },
     "appointmentDetail": {
       "title": "Detalle de la cita",
@@ -280,7 +300,22 @@
       "name": "Nombre completo",
       "email": "Correo electrónico",
       "phone": "Teléfono",
-      "saved": "Perfil actualizado"
+      "saved": "Perfil actualizado",
+      "personalInfo": "Información personal",
+      "medicalInfo": "Información médica",
+      "changePhoto": "Cambiar foto",
+      "uploadPhoto": "Subir foto",
+      "photoUploadError": "No se pudo subir la foto. Intenta con una imagen más pequeña (máx. 5MB).",
+      "dateOfBirth": "Fecha de nacimiento",
+      "bloodType": "Tipo de sangre",
+      "bloodTypePlaceholder": "ej. O+",
+      "allergies": "Alergias",
+      "allergiesPlaceholder": "ej. Penicilina, maní...",
+      "medicalHistory": "Historial médico",
+      "medicalHistoryPlaceholder": "Condiciones crónicas, cirugías previas, tratamientos en curso...",
+      "emergencyContact": "Contacto de emergencia",
+      "emergencyContactName": "Nombre del contacto",
+      "emergencyContactPhone": "Teléfono del contacto"
     }
   },
   "call": {

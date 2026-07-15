@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea, FieldError } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
+import { AuthShell, AuthHeader } from "@/components/layout/auth-shell";
 import { useSpecialties } from "@/lib/queries/specialties";
 import { registerSchema, type RegisterInput, type RegisterFormInput } from "@/lib/validations/auth";
 import { cn } from "@/lib/utils";
@@ -70,25 +71,23 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-4 text-center">
-        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <h1 className="mt-4 text-xl font-bold text-brand-950">
-          {success.needsApproval ? t("doctorSuccess") : t("success")}
-        </h1>
-        <Link href="/login" className="mt-6">
-          <Button>{t("signIn")}</Button>
-        </Link>
-      </div>
+      <AuthShell>
+        <div className="glass flex flex-col items-center rounded-2xl px-6 py-12 text-center">
+          <CheckCircle2 className="h-12 w-12 text-emerald-400" />
+          <h1 className="mt-4 text-xl font-bold text-white">
+            {success.needsApproval ? t("doctorSuccess") : t("success")}
+          </h1>
+          <Link href="/login" className="mt-6">
+            <Button variant="accent">{t("signIn")}</Button>
+          </Link>
+        </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16">
-      <div className="mb-8 text-center">
-        <Stethoscope className="mx-auto h-9 w-9 text-brand-600" />
-        <h1 className="mt-4 text-2xl font-bold text-brand-950">{t("title")}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t("subtitle")}</p>
-      </div>
+    <AuthShell maxWidth="2xl">
+      <AuthHeader icon={<Stethoscope className="h-7 w-7 text-amber-400" />} title={t("title")} subtitle={t("subtitle")} />
 
       <Card>
         <CardContent>
@@ -101,24 +100,24 @@ export default function RegisterPage() {
                 onClick={() => setValue("role", "PATIENT")}
                 className={cn(
                   "flex flex-col items-start gap-1 rounded-xl border-2 p-4 text-left transition-colors",
-                  role === "PATIENT" ? "border-brand-600 bg-brand-50" : "border-slate-200 hover:border-slate-300"
+                  role === "PATIENT" ? "border-brand-400 bg-brand-400/10" : "border-white/10 bg-white/5 hover:border-white/25"
                 )}
               >
-                <User className="h-5 w-5 text-brand-600" />
-                <span className="text-sm font-semibold text-brand-950">{t("rolePatient")}</span>
-                <span className="text-xs text-slate-500">{t("rolePatientDescription")}</span>
+                <User className="h-5 w-5 text-brand-300" />
+                <span className="text-sm font-semibold text-white">{t("rolePatient")}</span>
+                <span className="text-xs text-white/50">{t("rolePatientDescription")}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setValue("role", "DOCTOR")}
                 className={cn(
                   "flex flex-col items-start gap-1 rounded-xl border-2 p-4 text-left transition-colors",
-                  role === "DOCTOR" ? "border-brand-600 bg-brand-50" : "border-slate-200 hover:border-slate-300"
+                  role === "DOCTOR" ? "border-brand-400 bg-brand-400/10" : "border-white/10 bg-white/5 hover:border-white/25"
                 )}
               >
-                <Briefcase className="h-5 w-5 text-brand-600" />
-                <span className="text-sm font-semibold text-brand-950">{t("roleDoctor")}</span>
-                <span className="text-xs text-slate-500">{t("roleDoctorDescription")}</span>
+                <Briefcase className="h-5 w-5 text-brand-300" />
+                <span className="text-sm font-semibold text-white">{t("roleDoctor")}</span>
+                <span className="text-xs text-white/50">{t("roleDoctorDescription")}</span>
               </button>
             </div>
 
@@ -163,7 +162,7 @@ export default function RegisterPage() {
             </div>
 
             {role === "DOCTOR" && (
-              <div className="space-y-4 rounded-xl border border-brand-100 bg-brand-50/50 p-4">
+              <div className="space-y-4 rounded-xl border border-brand-400/20 bg-brand-400/5 p-4">
                 <div>
                   <Label htmlFor="licenseNumber">{t("licenseNumber")}</Label>
                   <Input id="licenseNumber" {...register("licenseNumber")} />
@@ -188,7 +187,7 @@ export default function RegisterPage() {
 
                 <div>
                   <Label htmlFor="bio">
-                    {t("bio")} <span className="text-slate-400">({tCommon("optional")})</span>
+                    {t("bio")} <span className="text-white/40">({tCommon("optional")})</span>
                   </Label>
                   <Textarea id="bio" {...register("bio")} />
                 </div>
@@ -196,7 +195,7 @@ export default function RegisterPage() {
                 <div>
                   <Label>{t("specialties")}</Label>
                   {loadingSpecialties ? (
-                    <p className="text-sm text-slate-400">…</p>
+                    <p className="text-sm text-white/40">…</p>
                   ) : (
                     <Controller
                       control={control}
@@ -219,8 +218,8 @@ export default function RegisterPage() {
                                 className={cn(
                                   "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                                   checked
-                                    ? "border-brand-600 bg-brand-600 text-white"
-                                    : "border-slate-300 text-slate-600 hover:border-brand-300"
+                                    ? "border-amber-400 bg-amber-400 text-brand-950"
+                                    : "border-white/15 bg-white/5 text-white/70 hover:border-white/30"
                                 )}
                               >
                                 {name}
@@ -238,20 +237,20 @@ export default function RegisterPage() {
               </div>
             )}
 
-            <Button type="submit" className="w-full" isLoading={isSubmitting}>
+            <Button type="submit" className="w-full" variant="accent" isLoading={isSubmitting}>
               {t("submit")}
             </Button>
-            <p className="text-center text-xs text-slate-400">{t("terms")}</p>
+            <p className="text-center text-xs text-white/40">{t("terms")}</p>
           </form>
         </CardContent>
       </Card>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-white/50">
         {t("haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-brand-600 hover:text-brand-700">
+        <Link href="/login" className="font-medium text-brand-300 hover:text-brand-200">
           {t("signIn")}
         </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }

@@ -49,7 +49,7 @@ export default function AdminDoctorsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
+      <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
@@ -58,7 +58,9 @@ export default function AdminDoctorsPage() {
             onClick={() => setFilter(f)}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-              filter === f ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 text-slate-600 hover:border-brand-300"
+              filter === f
+                ? "border-amber-400 bg-amber-400 text-brand-950"
+                : "border-white/15 bg-white/5 text-white/70 hover:border-white/30"
             )}
           >
             {t(`filter${f.charAt(0)}${f.slice(1).toLowerCase()}` as never)}
@@ -70,20 +72,20 @@ export default function AdminDoctorsPage() {
         {isLoading ? (
           <FullPageSpinner />
         ) : !doctors || doctors.length === 0 ? (
-          <p className="py-10 text-center text-slate-500">{t("empty")}</p>
+          <p className="py-10 text-center text-white/60">{t("empty")}</p>
         ) : (
           <div className="space-y-3">
             {(doctors as AdminDoctor[]).map((doc) => (
               <Card key={doc.userId} className="p-4">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white">
                       <Stethoscope className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium text-brand-950">Dr. {doc.user.name}</p>
-                      <p className="text-xs text-slate-500">{doc.user.email}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-white">Dr. {doc.user.name}</p>
+                      <p className="text-xs text-white/60">{doc.user.email}</p>
+                      <p className="text-xs text-white/60">
                         {t("licenseNumber")}: {doc.licenseNumber} · {formatCurrency(doc.consultationFee, doc.currency)}
                       </p>
                       <div className="mt-1 flex flex-wrap gap-1">

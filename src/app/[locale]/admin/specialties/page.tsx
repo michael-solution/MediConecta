@@ -43,8 +43,8 @@ export default function AdminSpecialtiesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
+    <div className="mx-auto max-w-7xl">
+      <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
 
       <Card className="mt-6">
         <CardContent>
@@ -74,19 +74,19 @@ export default function AdminSpecialtiesPage() {
         {isLoading ? (
           <FullPageSpinner />
         ) : !specialties || specialties.length === 0 ? (
-          <p className="py-10 text-center text-slate-500">{t("empty")}</p>
+          <p className="py-10 text-center text-white/60">{t("empty")}</p>
         ) : (
           <div className="space-y-2">
             {specialties.map((s) => (
               <Card key={s.id} className="flex items-center justify-between p-3">
-                <div className="flex items-center gap-2 text-sm text-brand-950">
-                  <Tag className="h-4 w-4 text-brand-500" />
+                <div className="flex items-center gap-2 text-sm text-white">
+                  <Tag className="h-4 w-4 text-brand-300" />
                   {locale === "es" ? s.nameEs : s.nameEn}
-                  <span className="text-xs text-slate-400">({s.slug})</span>
+                  <span className="text-xs text-white/40">({s.slug})</span>
                 </div>
                 <button
                   onClick={() => remove.mutate(s.id)}
-                  className="text-slate-400 hover:text-red-600"
+                  className="text-white/40 hover:text-red-400"
                   aria-label={t("delete")}
                 >
                   <Trash2 className="h-4 w-4" />

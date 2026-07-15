@@ -6,7 +6,7 @@ export async function Navbar() {
 
   return (
     <NavbarClient
-      user={user ? { name: user.name, role: user.role } : null}
+      user={user ? { name: user.name, role: user.role, avatarUrl: user.avatarUrl } : null}
     />
   );
 }

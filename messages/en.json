@@ -77,7 +77,9 @@
       "ctaSecondary": "I'm a doctor",
       "statsPatients": "Patients served",
       "statsDoctors": "Certified doctors",
-      "statsSpecialties": "Specialties"
+      "statsSpecialties": "Specialties",
+      "floatConfirmed": "Appointment confirmed",
+      "floatReminder": "Reminder sent"
     },
     "features": {
       "title": "Everything you need to take care of your health",
@@ -92,7 +94,7 @@
       },
       "payments": {
         "title": "Secure online payments",
-        "description": "Pay for your consultation securely and get instant confirmation."
+        "description": "Pay for your consultation securely once it's done — no upfront charges or surprises."
       },
       "records": {
         "title": "History and documents",
@@ -103,10 +105,14 @@
       "title": "How it works",
       "step1Title": "Find your specialist",
       "step1Description": "Filter by specialty and review verified doctor profiles.",
-      "step2Title": "Book and pay",
-      "step2Description": "Pick an available time slot and confirm your appointment with a secure payment.",
+      "step2Title": "Request and get approved",
+      "step2Description": "Pick an available time slot; the doctor reviews and approves your request before the visit.",
       "step3Title": "Connect over video",
-      "step3Description": "Join your video consultation at the scheduled time from your dashboard."
+      "step3Description": "Join your video consultation at the scheduled time and pay securely once it's done."
+    },
+    "doctorsCarousel": {
+      "title": "Meet our specialists",
+      "subtitle": "Certified, verified doctors ready to see you over video consultation."
     },
     "specialties": {
       "title": "Available specialties",
@@ -240,13 +246,27 @@
       "upcomingTitle": "Upcoming appointments",
       "noUpcoming": "You have no upcoming appointments.",
       "findDoctorCta": "Find a doctor",
-      "viewAllAppointments": "View all my appointments"
+      "viewAllAppointments": "View all my appointments",
+      "totalAppointments": "Total appointments",
+      "upcomingCount": "Upcoming",
+      "completedCount": "Completed",
+      "cancelledCount": "Cancelled",
+      "doctorsSeen": "Doctors seen",
+      "totalSpent": "Total spent"
     },
     "appointments": {
       "title": "My appointments",
       "empty": "You don't have any appointments yet.",
       "filterAll": "All",
-      "with": "with"
+      "with": "with",
+      "columnDoctor": "Doctor",
+      "columnDateTime": "Date & time",
+      "columnStatus": "Status",
+      "columnPayment": "Payment",
+      "columnReason": "Reason",
+      "notSpecified": "Not specified",
+      "noPayment": "—",
+      "view": "View"
     },
     "appointmentDetail": {
       "title": "Appointment detail",
@@ -280,7 +300,22 @@
       "name": "Full name",
       "email": "Email",
       "phone": "Phone",
-      "saved": "Profile updated"
+      "saved": "Profile updated",
+      "personalInfo": "Personal information",
+      "medicalInfo": "Medical information",
+      "changePhoto": "Change photo",
+      "uploadPhoto": "Upload photo",
+      "photoUploadError": "Couldn't upload photo. Try a smaller image (max 5MB).",
+      "dateOfBirth": "Date of birth",
+      "bloodType": "Blood type",
+      "bloodTypePlaceholder": "e.g. O+",
+      "allergies": "Allergies",
+      "allergiesPlaceholder": "e.g. Penicillin, peanuts...",
+      "medicalHistory": "Medical history",
+      "medicalHistoryPlaceholder": "Chronic conditions, past surgeries, ongoing treatments...",
+      "emergencyContact": "Emergency contact",
+      "emergencyContactName": "Contact name",
+      "emergencyContactPhone": "Contact phone"
     }
   },
   "call": {

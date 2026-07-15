@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Select, Input, Label } from "@/components/ui/input";
+import { Input, Label } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { FullPageSpinner } from "@/components/ui/spinner";
 import { useMyAvailability, useAddAvailability, useDeleteAvailability } from "@/lib/queries/doctor-portal";
@@ -39,12 +40,14 @@ export default function DoctorSchedulePage() {
     windows: (availability ?? []).filter((w) => w.dayOfWeek === day),
   }));
 
-  return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
-      <p className="mt-1 text-slate-500">{t("subtitle")}</p>
+  const dayOptions = DAYS.map((d) => ({ value: String(d), label: t(`days.${d}` as never) }));
 
-      <Card className="mt-6">
+  return (
+    <div className="mx-auto max-w-7xl">
+      <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
+      <p className="mt-1 text-white/60">{t("subtitle")}</p>
+
+      <Card className="glass mt-6 border-0">
         <CardContent>
           <form onSubmit={handleAdd} className="grid grid-cols-1 items-end gap-3 sm:grid-cols-4">
             {error && (
@@ -54,13 +57,7 @@ export default function DoctorSchedulePage() {
             )}
             <div>
               <Label htmlFor="day">{t("day")}</Label>
-              <Select id="day" value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)}>
-                {DAYS.map((d) => (
-                  <option key={d} value={d}>
-                    {t(`days.${d}` as never)}
-                  </option>
-                ))}
-              </Select>
+              <Select id="day" value={dayOfWeek} onValueChange={setDayOfWeek} options={dayOptions} />
             </div>
             <div>
               <Label htmlFor="startTime">{t("startTime")}</Label>
@@ -70,7 +67,7 @@ export default function DoctorSchedulePage() {
               <Label htmlFor="endTime">{t("endTime")}</Label>
               <Input id="endTime" type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
             </div>
-            <Button type="submit" isLoading={addMutation.isPending}>
+            <Button type="submit" isLoading={addMutation.isPending} variant="accent">
               <Plus className="h-4 w-4" />
               {t("addWindow")}
             </Button>
@@ -83,22 +80,22 @@ export default function DoctorSchedulePage() {
       ) : (
         <div className="mt-6 space-y-3">
           {grouped.map(({ day, windows }) => (
-            <Card key={day} className="p-4">
-              <p className="font-semibold text-brand-950">{t(`days.${day}` as never)}</p>
+            <Card key={day} className="glass border-0 p-4">
+              <p className="font-semibold text-white">{t(`days.${day}` as never)}</p>
               {windows.length === 0 ? (
-                <p className="mt-1 text-sm text-slate-400">{t("noWindows")}</p>
+                <p className="mt-1 text-sm text-white/40">{t("noWindows")}</p>
               ) : (
                 <div className="mt-2 flex flex-wrap gap-2">
                   {windows.map((w) => (
                     <span
                       key={w.id}
-                      className="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm text-brand-950"
+                      className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white"
                     >
-                      <Clock className="h-3.5 w-3.5 text-brand-500" />
+                      <Clock className="h-3.5 w-3.5 text-brand-300" />
                       {w.startTime} – {w.endTime}
                       <button
                         onClick={() => deleteMutation.mutate(w.id)}
-                        className="text-slate-400 hover:text-red-600"
+                        className="text-white/40 hover:text-red-400"
                         aria-label={tCommon("remove")}
                       >
                         <Trash2 className="h-3.5 w-3.5" />

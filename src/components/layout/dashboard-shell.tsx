@@ -36,10 +36,13 @@ export function DashboardShell({
             href={item.href}
             onClick={() => setOpen(false)}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-              active ? "bg-brand-600 text-white" : "text-brand-950 hover:bg-brand-50"
+              "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+              active ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white"
             )}
           >
+            {active && (
+              <span className="absolute inset-y-1 left-0 w-1 rounded-full bg-gradient-to-b from-brand-400 to-amber-400" />
+            )}
             <item.Icon className="h-4 w-4" />
             {item.label}
           </Link>
@@ -49,27 +52,25 @@ export function DashboardShell({
   );
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl">
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 px-4 py-6 md:block">
-        <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          {portalLabel}
-        </p>
+    <div className="min-h-[calc(100vh-4rem)] w-full">
+      <aside className="glass fixed left-0 top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-6 md:block">
+        <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-white/40">{portalLabel}</p>
         <NavLinks />
       </aside>
 
-      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 md:hidden">
-        <p className="text-sm font-semibold text-brand-950">{portalLabel}</p>
-        <button onClick={() => setOpen((v) => !v)} aria-label={t("toggleMenu")}>
+      <div className="glass flex items-center justify-between rounded-none border-x-0 border-t-0 px-4 py-3 md:hidden">
+        <p className="text-sm font-semibold text-white">{portalLabel}</p>
+        <button onClick={() => setOpen((v) => !v)} aria-label={t("toggleMenu")} className="text-white/80">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
       {open && (
-        <div className="fixed inset-x-0 top-[7.5rem] z-30 border-b border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden">
+        <div className="glass-nav fixed inset-x-0 top-[7.5rem] z-30 rounded-none border-x-0 px-4 py-3 md:hidden">
           <NavLinks />
         </div>
       )}
 
-      <main className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+      <main className="min-w-0 px-4 py-8 sm:px-6 md:ml-64 md:px-6 lg:px-8">{children}</main>
     </div>
   );
 }

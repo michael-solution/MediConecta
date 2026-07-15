@@ -76,8 +76,8 @@ export default function DoctorProfilePage() {
   if (isLoading || !data?.profile) return <FullPageSpinner />;
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-bold text-brand-950">{t("title")}</h1>
+    <div className="mx-auto max-w-7xl">
+      <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
 
       <Card className="mt-6">
         <CardContent>
@@ -164,8 +164,8 @@ export default function DoctorProfilePage() {
                       className={cn(
                         "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                         checked
-                          ? "border-brand-600 bg-brand-600 text-white"
-                          : "border-slate-300 text-slate-600 hover:border-brand-300"
+                          ? "border-amber-400 bg-amber-400 text-brand-950"
+                          : "border-white/15 bg-white/5 text-white/70 hover:border-white/30"
                       )}
                     >
                       {name}
